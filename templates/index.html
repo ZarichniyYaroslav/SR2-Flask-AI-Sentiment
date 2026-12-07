@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Notes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Cloud Notes</h1>
+            <p>Хмарний сервіс для збереження нотаток</p>
+        </header>
+
+        <section class="form-section">
+            <h2>Створити нотатку</h2>
+
+            <form action="{{ url_for('add_note') }}" method="POST">
+                <input type="text" name="title"
+                       placeholder="Назва нотатки" required>
+
+                <textarea name="content"
+                          placeholder="Текст нотатки..."
+                          required></textarea>
+
+                <button type="submit">Додати нотатку</button>
+            </form>
+        </section>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="notes-section">
+            <h2>Мої нотатки</h2>
+
+            {% if notes %}
+                <div class="notes-list">
+                    {% for note in notes %}
+                        <div class="note">
+                            <h3>{{ note[1] }}</h3>
+                            <p>{{ note[2] }}</p>
+                            <small>{{ note[3] }}</small>
+
+                            <form action="{{ url_for('delete_note', note_id=note[0]) }}"
+                                  method="POST">
+                                <button class="delete-btn" type="submit">
+                                    Видалити
+                                </button>
+                            </form>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty">Нотаток поки немає.</p>
+            {% endif %}
+        </section>
+    </div>
+
+</body>
+</html>
